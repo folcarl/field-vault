@@ -1,0 +1,45 @@
+name: field-vault
+x-sandbox: &sandbox
+  build: .
+  environment:
+    PGHOST: db
+    PGUSER: sandbox
+    PGDATABASE: vault
+    PGPASSWORD: ${VAULT_LOCAL_PASSWORD:-isolated-demo-only}
+    VAULT_DEMO: "1"
+  depends_on:
+    db:
+      condition: service_healthy
+  networks: [private]
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: vault
+      POSTGRES_USER: sandbox
+      POSTGRES_PASSWORD: ${VAULT_LOCAL_PASSWORD:-isolated-demo-only}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sandbox -d vault -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    tmpfs: [/var/lib/postgresql/data]
+    networks: [private]
+  api:
+    <<: *sandbox
+    ports:
+      - "127.0.0.1:${VAULT_PORT:-8094}:8080"
+    networks: [private, ui]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8080/api/v1/health', timeout=2)"]
+      interval: 8s
+      timeout: 3s
+      retries: 10
+  checks:
+    <<: *sandbox
+    command: ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    profiles: [test]
+networks:
+  private:
+    internal: true
+  ui:

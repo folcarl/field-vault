@@ -1,0 +1,33 @@
+{
+  "records": 320,
+  "control_rows": 80,
+  "flagged_controls": 0,
+  "false_positive_row_rate": 0.0,
+  "entities": {
+    "地址": {
+      "support": 240,
+      "recall": 1.0,
+      "extra_spans": 0
+    },
+    "姓名": {
+      "support": 240,
+      "recall": 1.0,
+      "extra_spans": 0
+    },
+    "手机": {
+      "support": 240,
+      "recall": 1.0,
+      "extra_spans": 0
+    },
+    "证件": {
+      "support": 240,
+      "recall": 1.0,
+      "extra_spans": 0
+    },
+    "银行卡": {
+      "support": 240,
+      "recall": 1.0,
+      "extra_spans": 0
+    }
+  }
+}

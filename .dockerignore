@@ -1,0 +1,11 @@
+**
+!requirements.txt
+!service/
+!service/*.py
+!service/schema.sql
+!tests/
+!tests/*.py
+!docs/
+!docs/openapi.json
+!examples/
+!examples/synthetic.jsonl
